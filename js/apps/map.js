@@ -134,11 +134,13 @@
     const c = st.city;
     headEl.innerHTML =
       '<div class="map-dest">' +
+      '<button class="map-back" aria-label="返回桌面" title="返回桌面"><svg class="ic"><use href="#i-back"/></svg></button>' +
       '<i>🗺️</i>' +
       '<div><small>' + c.sub + '</small><b>' + c.name + '</b></div>' +
       '<span class="map-count' + (st.picks.length >= 2 ? ' ok' : '') + '">已定 ' + st.picks.length + '/2</span>' +
       '</div>' +
       '<div class="map-eta">点地图选 <b>2 个好去处</b> 敲定旅游地 · 避开排队/避雷坑点</div>';
+    headEl.querySelector('.map-back').addEventListener('click', () => { if (G.phone.isVisible()) G.phone.home(); });
     if (satBtn) {
       satBtn.classList.toggle('on', st.sat);
       satBtn.textContent = st.sat ? '实景·亮' : '实景';

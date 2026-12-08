@@ -132,7 +132,7 @@
       U = G.$('#phoneWrap').clientHeight / 100;
       gap = Math.round(U * 1.05);
       r.innerHTML =
-        '<div class="xhs-head"><div class="xhs-tabs"><span>关注</span><span class="on">发现</span><span>附近</span><svg class="ic"><use href="#i-search"/></svg></div>' +
+        '<div class="xhs-head"><div class="xhs-tabs"><button class="xhs-back" aria-label="返回桌面" title="返回桌面"><svg class="ic"><use href="#i-back"/></svg></button><span>关注</span><span class="on">发现</span><span>附近</span><svg class="ic"><use href="#i-search"/></svg></div>' +
         '<div class="xhs-search"><svg class="ic"><use href="#i-search"/></svg><span></span></div><div class="xhs-task"></div></div>' +
         '<div class="xhs-feed"><div class="xhs-cols"></div></div>' +
         '<div class="xhs-nav"><span class="on">首页</span><span>购物</span><b><svg class="ic"><use href="#i-plus"/></svg></b><span>消息</span><span>我</span></div>';
@@ -140,6 +140,7 @@
       cols = r.querySelector('.xhs-cols');
       searchEl = r.querySelector('.xhs-search span');
       taskEl = r.querySelector('.xhs-task');
+      r.querySelector('.xhs-back').addEventListener('click', () => { if (G.phone.isVisible()) G.phone.home(); });
       renderTask();
       if (!st.cards.length) st.colY = [gap, gap];
       st.cards.forEach((c) => cols.appendChild(cardEl(c)));

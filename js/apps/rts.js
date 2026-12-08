@@ -566,7 +566,7 @@
       root = r;
       r.innerHTML =
         '<div class="rg-head">' +
-        '<div class="rg-brand"><span class="rg-star">★</span><b>红警攻略</b><small class="rg-cnt"></small></div>' +
+        '<div class="rg-brand"><button class="rg-back" aria-label="返回桌面" title="返回桌面"><svg class="ic"><use href="#i-back"/></svg></button><span class="rg-star">★</span><b>红警攻略</b><small class="rg-cnt"></small></div>' +
         '<div class="rg-tabs"><button data-tab="guide" class="on">攻略</button><button data-tab="sim">沙盘</button></div>' +
         '</div>' +
         '<div class="rg-body"></div>' +
@@ -582,6 +582,7 @@
       countEl = r.querySelector('.rg-cnt');
       tabBtns = Array.from(r.querySelectorAll('.rg-tabs button'));
       tabBtns.forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
+      r.querySelector('.rg-back').addEventListener('click', () => { if (G.phone.isVisible()) G.phone.home(); });
 
       cv = simWrap.querySelector('canvas');
       ctx = cv.getContext('2d');

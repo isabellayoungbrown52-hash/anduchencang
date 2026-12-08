@@ -2,8 +2,8 @@
    phone.css —— 手机机身、系统界面（状态栏 / 灵动岛 / 通知 / 控制中心）、桌面
    1u = 手机高度的 1%（--u），尺寸全部跟着手机缩放；字号用 max() 保底，手机竖屏也看得清
    ===================================================== */
-#phoneWrap{--u:calc(var(--ph) / 100);--sbH:calc(var(--u) * 5.4);--hbH:calc(var(--u) * 3);--vis:1;
-  position:relative;flex:none;height:var(--ph);width:calc(var(--ph) * .49);margin-bottom:calc(var(--ph) * -.02);pointer-events:auto;
+#phoneWrap{--u:calc(var(--ph) / 100);--sbH:calc(var(--u) * 5.4);--hbH:calc(var(--u) * 4.2);--vis:1;
+  position:relative;flex:none;height:var(--ph);width:calc(var(--ph) * .49);margin-bottom:6px;pointer-events:auto;
   transform-origin:50% 100%;transition:transform .5s cubic-bezier(.25,.8,.25,1)}
 #game.lookup #phoneWrap{transform:translateY(74%) rotateX(20deg)}
 #game.portrait #phoneWrap{margin-bottom:calc(env(safe-area-inset-bottom,0px) + 4px)}
@@ -51,10 +51,16 @@
 #screenInner.sb-dark #statusbar{color:#111}
 #screenInner.cc-open #statusbar{color:#fff}
 
-/* 底部横条：点一下回桌面 */
-#homeBar{position:absolute;left:0;right:0;bottom:0;z-index:8;height:var(--hbH);display:flex;align-items:center;justify-content:center;cursor:pointer}
-#homeBar i{width:36%;height:max(3px,calc(var(--u) * .55));border-radius:99px;background:rgba(255,255,255,.88);box-shadow:0 0 2px rgba(0,0,0,.3)}
-#screenInner.sb-dark #homeBar i{background:rgba(0,0,0,.8);box-shadow:none}
+/* 底部横条：点一下或上滑回桌面 */
+#homeBar{position:absolute;left:0;right:0;bottom:0;z-index:8;height:var(--hbH);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u) * .35);cursor:pointer;padding-bottom:calc(var(--u) * .3)}
+#homeBar i{width:34%;height:max(3px,calc(var(--u) * .52));border-radius:99px;background:rgba(255,255,255,.88);box-shadow:0 0 2px rgba(0,0,0,.3);transition:width .2s,background .2s}
+#homeBar span{display:none;font-size:max(8px,calc(var(--u) * 1.12));font-weight:700;letter-spacing:.06em;color:rgba(255,255,255,.92);text-shadow:0 1px 3px rgba(0,0,0,.65);line-height:1}
+#screenInner.in-app #homeBar{background:linear-gradient(180deg,transparent,rgba(0,0,0,.42) 62%)}
+#screenInner.in-app #homeBar span{display:block}
+#screenInner.sb-dark #homeBar i{background:rgba(0,0,0,.78);box-shadow:none}
+#screenInner.in-app.sb-dark #homeBar{background:linear-gradient(180deg,transparent,rgba(246,247,250,.88) 55%)}
+#screenInner.sb-dark #homeBar span{color:rgba(20,25,35,.78);text-shadow:none}
+#homeBar:active i{width:42%}
 
 /* ========== 灵动岛：实时显示老板动向 ========== */
 #island{--dc:#30d158;position:absolute;z-index:12;left:50%;top:calc(var(--u) * 1.05);height:calc(var(--u) * 3.3);min-width:calc(var(--u) * 12);max-width:64%;

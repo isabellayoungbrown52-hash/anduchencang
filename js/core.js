@@ -236,6 +236,7 @@
     const k = e.key.toLowerCase();
     if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) G.phone.toggleHide(); return; }
     if (k === 'b') { if (!e.repeat) G.phone.bossKey(); return; }
+    if ((k === 'h' || e.key === 'Backspace') && G.phone.isVisible()) { e.preventDefault(); G.phone.home(); return; }
     if (k === 'm') { if (!e.repeat) G.phone.toggleMute(); return; }
     if (k === 'q') { G.phone.nudgeBri(-0.1); return; }
     if (k === 'e') { G.phone.nudgeBri(0.1); return; }

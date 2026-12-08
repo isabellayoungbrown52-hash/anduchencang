@@ -50,6 +50,12 @@
 
     els.statusbar.addEventListener('click', () => running() && toggleCC());
     els.homeBar.addEventListener('click', () => running() && cur && P.home());
+    let hbY = null;
+    els.homeBar.addEventListener('pointerdown', (e) => { hbY = e.clientY; });
+    els.homeBar.addEventListener('pointerup', (e) => {
+      if (hbY != null && hbY - e.clientY > 14 && running() && cur) P.home();
+      hbY = null;
+    });
     els.cc.querySelector('.cc-close').addEventListener('click', () => toggleCC(false));
     els.cc.addEventListener('click', (e) => { if (e.target === els.cc) toggleCC(false); });
     G.$$('.cc-t').forEach((b) => b.addEventListener('click', () => ccToggle(b.dataset.t)));
@@ -283,6 +289,7 @@
     if (cur && cur.theme) cur.theme(dark);
     els.screenInner.classList.toggle('sb-dark', !!(cur && cur.light && !dark));
     els.screenInner.classList.toggle('dm', dark);
+    els.screenInner.classList.toggle('in-app', !!cur);
   };
   P.onKey = function (e) {
     if (cur && cur.onKey && P.isVisible() && !ccOpen) return !!cur.onKey(e);

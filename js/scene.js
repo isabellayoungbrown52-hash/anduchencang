@@ -277,7 +277,7 @@
     } else {
       s = (0.62 * H) / 640;
       if (W / s < 900) s = W / 900;
-      ph = Math.min(720, (H - 384 * s) / 0.98);
+      ph = Math.min(720, H - 384 * s - 10);
     }
     ph = Math.max(240, ph);
     const vw = W / s, vh = H / s, x0 = 800 - vw / 2, y0 = -T / s;

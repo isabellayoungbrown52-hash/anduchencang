@@ -126,7 +126,7 @@
     mount(r) {
       root = r;
       r.innerHTML =
-        '<div class="dy-top"><span class="dy-tab">关注</span><span class="dy-tab on">推荐</span><svg class="ic dy-search"><use href="#i-search"/></svg></div>' +
+        '<div class="dy-top"><button class="dy-back" aria-label="返回桌面" title="返回桌面"><svg class="ic"><use href="#i-back"/></svg></button><span class="dy-tab">关注</span><span class="dy-tab on">推荐</span><svg class="ic dy-search"><use href="#i-search"/></svg></div>' +
         '<div class="dy-want"></div><div class="dy-combo"></div>' +
         '<div class="dy-hint">' + (G.touch ? '上滑换视频 · 双击点赞' : '滚轮 / ↑↓ 换视频 · 双击点赞') + '</div>' +
         '<div class="dy-prog"><i></i></div>' +
@@ -141,12 +141,14 @@
       if (!st.v) st.v = makeVideo();
       show(false);
       onStart(st.v);
+      r.querySelector('.dy-back').addEventListener('click', (e) => { e.stopPropagation(); if (G.phone.isVisible()) G.phone.home(); });
       r.addEventListener('wheel', (e) => {
         e.preventDefault();
         if (Math.abs(e.deltaY) > 6 && wheelCD <= 0) { wheelCD = 0.35; next(); }
       }, { passive: false });
-      r.addEventListener('pointerdown', (e) => { downY = e.clientY; });
+      r.addEventListener('pointerdown', (e) => { if (e.target.closest('.dy-back')) return; downY = e.clientY; });
       r.addEventListener('pointerup', (e) => {
+        if (e.target.closest('.dy-back')) { downY = null; return; }
         if (downY == null) return;
         const dy = downY - e.clientY;
         downY = null;
