@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0d16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>暗度陈仓 · 组会偷玩手机模拟器</title>
+<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/phone.css?v=4">
+<link rel="stylesheet" href="css/apps.css?v=4">
+</head>
+<body>
+<!-- ============ 图标 ============ -->
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-fish" viewBox="0 0 24 24"><path d="M3 12c2.2-3.7 5.5-5.8 9.3-5.8 3 0 5.6 1.6 7.2 3.5L22 7.4v9.2l-2.5-2.3c-1.6 1.9-4.2 3.5-7.2 3.5C8.5 17.8 5.2 15.7 3 12z"/><circle cx="8" cy="11" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18.5h6M10 21.5h4"/><path d="M12 2.8a6.2 6.2 0 0 0-3.7 11.2c.7.5 1.1 1.3 1.1 2.1V16h5.2v-.1c0-.8.4-1.6 1.1-2.1A6.2 6.2 0 0 0 12 2.8z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3.5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M2.5 14.5S6 9 12 9s9.5 5.5 9.5 5.5S18 20 12 20s-9.5-5.5-9.5-5.5z"/><circle cx="12" cy="14.5" r="2.6"/><path d="M12 2v4M9.8 4.2L12 2l2.2 2.2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10.5 5.4h3"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2.5" y="7" width="17" height="10" rx="2.6"/><path d="M22 10.5v3"/><rect x="5" y="9.5" width="7" height="5" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-sun-dim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6"/><path d="M12 4.5v.6M12 18.9v.6M6.7 6.7l.4.4M16.9 16.9l.4.4M4.5 12h.6M18.9 12h.6M6.7 17.3l.4-.4M16.9 7.1l.4-.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.6 16.2L12 7.8l3.4 8.4M9.9 13.2h4.2"/></symbol>
+  <symbol id="i-saver" viewBox="0 0 24 24"><rect x="2.5" y="7" width="17" height="10" rx="2.6"/><path d="M22 10.5v3M11.8 9.2l-2.2 3.3h3.2l-2.2 3.3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5v-5a6 6 0 0 1 12 0v5l1.6 2H4.4z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M8.2 6.3A6 6 0 0 1 18 11.5v4M6 9.8v6.7l-1.6 2h12.1"/><path d="M10 21a2.2 2.2 0 0 0 4 0M3.5 3.5l17 17"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3l1.9 5.2L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.8z"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.2L12 4l8.5 7.2"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3h7.5l4.5 4.5V21h-12z"/><path d="M14 3v4.5h4.5M9 12h6.5M9 15.5h6.5M9 9h2.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 20.7s-7.6-4.5-9.6-9.1C.9 8.1 3.1 4.6 6.6 4.6c2.2 0 3.7 1.2 5.4 3.1 1.7-1.9 3.2-3.1 5.4-3.1 3.5 0 5.7 3.5 4.2 7-2 4.6-9.6 9.1-9.6 9.1z"/></symbol>
+  <symbol id="i-heart-o" viewBox="0 0 24 24"><path d="M12 19.8s-7-4.2-8.8-8.4C1.8 8.2 3.8 5.3 6.8 5.3c2 0 3.4 1.1 5.2 3 1.8-1.9 3.2-3 5.2-3 3 0 5 2.9 3.6 6.1-1.8 4.2-8.8 8.4-8.8 8.4z"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 3.6c5 0 9 3.4 9 7.6s-4 7.6-9 7.6c-1 0-2-.1-2.9-.4l-4.6 2.2 1.1-3.9C4 15.3 3 13.4 3 11.2c0-4.2 4-7.6 9-7.6z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.3l-5.8 3.1 1.1-6.4-4.7-4.6 6.5-.9z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13.2 4.2l8.3 7.4-8.3 7.4v-4.3c-5 0-8.4 1.4-10.7 4.8.9-5.6 4.1-9.8 10.7-10.7z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6.5 14.5l5.5-5.5 5.5 5.5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4M5.5 4.5h11l-2 4 2 4h-11"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5S10.8 4 8.3 4C6.8 4 6 5 6 6.2 6 8.3 9.5 8.5 12 8.5zM12 8.5S13.2 4 15.7 4C17.2 4 18 5 18 6.2c0 2.1-3.5 2.3-6 2.3z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 4c5.2 0 9 3.2 9 7.3s-3.8 7.3-9 7.3c-.9 0-1.8-.1-2.6-.3L5 20.5l1.1-3.6C4.2 15.6 3 13.6 3 11.3 3 7.2 6.8 4 12 4z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3.5l1.7-2.5h5.6L16.5 8H20a1.5 1.5 0 0 1 1.5 1.5V18a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9.5A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13.5" r="3.4"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.8"/><circle cx="12" cy="12" r="6.6"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M5.4 18.6l1.8-1.8M16.8 7.2l1.8-1.8"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.8"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.8"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 8.5l3 3.5 3-3.5M12 12v5M9.5 13.2h5"/></symbol>
+  <symbol id="i-signal" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2.5 16.5h3.4V21H2.5zM7.7 13h3.4v8H7.7zM12.9 9.5h3.4V21h-3.4zM18.1 5.5h3.4V21h-3.4z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5.5L8.5 12l6.5 6.5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<div id="game" class="lookup">
+
+  <!-- ============ 会议室（SVG 场景由 scene.js 绘制） ============ -->
+  <div id="room">
+    <svg id="scene" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMin meet"></svg>
+    <!-- 投影幕布上的 PPT：用 HTML 叠在 SVG 幕布上，位置由 scene.js 计算 -->
+    <div id="slide"><div id="slideTitle">课题组周会</div><div id="slideBody"></div><div id="slidePage"></div><i class="laser"></i></div>
+  </div>
+  <div id="looming">
+    <svg viewBox="0 0 320 620" aria-hidden="true">
+      <defs><linearGradient id="gLoom" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#06070c" stop-opacity=".55"/><stop offset=".5" stop-color="#06070c" stop-opacity=".96"/><stop offset="1" stop-color="#06070c"/></linearGradient></defs>
+      <path d="M0 620 L0 360 C10 318 54 296 120 288 C140 286 150 282 152 270 L150 248 C118 236 96 204 96 160 C96 100 128 64 176 64 C224 64 256 100 256 160 C256 206 234 238 202 250 L200 272 C202 284 212 288 232 292 C290 304 320 334 320 380 L320 620 Z" fill="url(#gLoom)"/>
+      <path d="M118 150 h46 v24 h-46z M188 150 h46 v24 h-46z" fill="none" stroke="#1c1f29" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M124 156 l12 12 M194 156 l12 12" stroke="rgba(255,120,120,.55)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M96 160 C96 100 128 64 176 64" fill="none" stroke="rgba(150,175,255,.22)" stroke-width="3"/>
+    </svg>
+    <div id="loomTalk"></div>
+  </div>
+  <div id="subtitle"></div>
+  <div id="vignette"></div>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud">
+    <div class="glass hud-card" id="timeCard">
+      <div class="hc-top">
+        <div class="hc-score"><span class="lbl"><svg class="ic"><use href="#i-fish"/></svg>摸鱼值</span><b id="score">0</b></div>
+        <div class="hc-clock"><span id="clock">14:30</span><b id="phaseName">开场寒暄</b></div>
+      </div>
+      <div class="tl" title="浅紫：关灯放 Demo　浅红：自由提问">
+        <i class="tl-band dark"></i><i class="tl-band qa"></i>
+        <i class="tl-tick" style="left:7%"></i><i class="tl-tick" style="left:29%"></i><i class="tl-tick" style="left:47%"></i>
+        <i class="tl-tick" style="left:59%"></i><i class="tl-tick" style="left:75%"></i><i class="tl-tick" style="left:92%"></i>
+        <i id="timeFill"></i>
+      </div>
+      <div class="hc-foot">
+        <span class="tag" id="lightWrap"><svg class="ic"><use href="#i-bulb"/></svg><span id="lightTag">灯全开</span></span>
+        <span class="tag"><svg class="ic"><use href="#i-note"/></svg><span id="notesTag">笔记 0</span></span>
+      </div>
+    </div>
+    <div class="glass hud-card" id="susCard">
+      <div class="hc-top">
+        <span class="lbl"><svg class="ic"><use href="#i-eye"/></svg>怀疑值</span>
+        <span id="strikes" title="警告（三次出局）"><i></i><i></i><i></i></span>
+      </div>
+      <div class="sus"><i id="susFill"></i></div>
+      <div class="hc-foot">
+        <span class="tag sus-txt"><span id="susTxt">老板没注意你</span></span>
+        <span class="tag" id="batWrap"><svg class="ic"><use href="#i-battery"/></svg><span id="batTag">45%</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 手机 + 两侧控制 ============ -->
+  <div id="stage">
+    <div id="leftCtl" class="side">
+      <button class="glass pbtn" id="btnPause"><svg class="ic"><use href="#i-pause"/></svg><span>暂停</span><kbd>Esc</kbd></button>
+      <div class="glass gauge">
+        <div class="g-head"><svg class="ic"><use href="#i-eye"/></svg>暴露度</div>
+        <div class="g-bar"><i id="exposeFill"></i><span class="g-ticks"></span></div>
+        <div class="g-val" id="exposeVal">藏好了</div>
+      </div>
+      <button class="glass sbtn" id="btnHide">
+        <span class="sb-ic"><svg class="ic i-a"><use href="#i-phone"/></svg><svg class="ic i-b"><use href="#i-up"/></svg></span>
+        <span class="sb-t" id="btnHideTxt">低头玩</span><kbd>空格</kbd>
+      </button>
+    </div>
+
+    <div id="phoneWrap">
+      <div id="phoneShadow"></div>
+      <div id="phone">
+        <i class="ph-key k-act"></i><i class="ph-key k-up"></i><i class="ph-key k-dn"></i><i class="ph-key k-pwr"></i>
+        <div id="screen">
+          <div id="screenInner">
+            <div id="appView"></div>
+            <div id="statusbar">
+              <span id="sbTime">14:30</span>
+              <span class="sb-r">
+                <span id="sbMute"><svg class="ic s-off"><use href="#i-bell-off"/></svg><svg class="ic s-on"><use href="#i-speaker"/></svg></span>
+                <svg class="ic sb-sig"><use href="#i-signal"/></svg>
+                <span id="sbBatTxt">45</span><span class="bat"><i id="sbBatFill"></i></span>
+              </span>
+            </div>
+            <div id="homeBar"><i></i></div>
+            <div id="notif">
+              <i class="nf-ic"><svg class="ic"><use href="#i-chat"/></svg></i>
+              <div class="nf-body"><div class="nf-head"><b id="notifTitle"></b><span>现在</span></div><span id="notifText"></span></div>
+            </div>
+            <div id="cc">
+              <div class="cc-head"><b>控制中心</b><span>亮度越低，脸越不容易被照亮</span></div>
+              <div class="cc-grid">
+                <button class="cc-t" data-t="darkMode"><i><svg class="ic"><use href="#i-moon"/></svg></i><span>深色模式</span></button>
+                <button class="cc-t" data-t="autoBri"><i><svg class="ic"><use href="#i-auto"/></svg></i><span>自动亮度</span></button>
+                <button class="cc-t" data-t="saver"><i><svg class="ic"><use href="#i-saver"/></svg></i><span>省电模式</span></button>
+                <button class="cc-t" data-t="muted"><i><svg class="ic"><use href="#i-bell-off"/></svg></i><span>静音</span></button>
+                <button class="cc-t" data-t="noFx"><i><svg class="ic"><use href="#i-sparkle"/></svg></i><span>屏蔽特效</span></button>
+                <button class="cc-t" data-t="home"><i><svg class="ic"><use href="#i-home"/></svg></i><span>回桌面</span></button>
+              </div>
+              <div class="cc-bri"><div id="ccBri"><i id="ccBriFill"></i><svg class="ic"><use href="#i-sun"/></svg></div><span id="ccBriVal">60%</span></div>
+              <div class="cc-close">轻点收起</div>
+            </div>
+          </div>
+          <div id="island"><i class="isl-dot"></i><span id="bossStatus">老板在看 PPT</span></div>
+          <div id="glare"></div>
+          <div id="screenDead"><i class="dead-bat"></i><span>手机没电了</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="rightCtl" class="side">
+      <div class="glass gauge">
+        <div class="g-head"><svg class="ic"><use href="#i-sun"/></svg>亮度</div>
+        <div class="slider" id="briBar"><i id="briFill"></i><b class="sl-auto">自动</b><svg class="ic sl-sun"><use href="#i-sun"/></svg></div>
+        <div class="g-val" id="briVal">60%</div>
+      </div>
+      <button class="glass sbtn" id="btnBoss">
+        <span class="sb-ic"><svg class="ic"><use href="#i-doc"/></svg></span>
+        <span class="sb-t">老板键</span><kbd>B</kbd>
+      </button>
+      <button class="glass sbtn" id="btnMute">
+        <span class="sb-ic"><svg class="ic i-a"><use href="#i-speaker"/></svg><svg class="ic i-b"><use href="#i-bell-off"/></svg></span>
+        <span class="sb-t" id="btnMuteTxt">没静音</span><kbd>M</kbd>
+      </button>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+  <div id="floaters"></div>
+
+  <!-- ============ 点名答题 ============ -->
+  <div id="quiz" class="modal hidden">
+    <div class="quiz-card">
+      <div class="quiz-head">
+        <div class="quiz-avatar">
+          <svg viewBox="-60 -92 120 130" aria-hidden="true">
+            <ellipse cx="-37" cy="-16" rx="8" ry="12.5" fill="#e3ae85"/><ellipse cx="37" cy="-16" rx="8" ry="12.5" fill="#d9a179"/>
+            <path d="M-35 -30 C-35 -64 -19 -76 0 -76 C19 -76 35 -64 35 -30 L35 -8 C35 18 19 32 0 32 C-19 32 -35 18 -35 -8 Z" fill="#f0c49c"/>
+            <path d="M-37 -24 C-39 -55 -28 -71 -12 -77 C-22 -66 -27 -50 -28 -28 Z" fill="#8d939c"/><path d="M37 -24 C39 -55 28 -71 12 -77 C22 -66 27 -50 28 -28 Z" fill="#7f858e"/>
+            <rect x="-29" y="-43" width="20" height="5.5" rx="2.75" fill="#6d7179" transform="rotate(14 -19 -40)"/><rect x="9" y="-43" width="20" height="5.5" rx="2.75" fill="#6d7179" transform="rotate(-14 19 -40)"/>
+            <ellipse cx="-18" cy="-22" rx="6.5" ry="5" fill="#fff"/><ellipse cx="18" cy="-22" rx="6.5" ry="5" fill="#fff"/>
+            <circle cx="-18" cy="-22" r="3.3" fill="#1b1b1f"/><circle cx="18" cy="-22" r="3.3" fill="#1b1b1f"/>
+            <g stroke="#1d2027" stroke-width="3" fill="rgba(255,120,120,.18)"><rect x="-32" y="-31" width="27" height="19" rx="7"/><rect x="5" y="-31" width="27" height="19" rx="7"/><path d="M-5 -23 L5 -23" fill="none"/></g>
+            <path d="M-27 -28 L-21 -16 M10 -28 L16 -16" stroke="#ff5a5a" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M1 -16 C-2 -8 -4 -3 0 -1 C3 0 5 -2 4 -4" stroke="#c48a62" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <path d="M-10 15 Q0 9 10 15" stroke="#8a4a3b" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="qh-txt"><div class="quiz-who" id="quizWho">老板点名了！</div><div id="quizQ"></div></div>
+      </div>
+      <div id="quizOpts"></div>
+      <div class="quiz-timer"><i id="quizTimer"></i></div>
+      <div class="quiz-tip">标着「笔记」的是你记下过的重点<span class="kb-only"> · 也可以按数字键 1-4</span></div>
+    </div>
+  </div>
+
+  <!-- ============ 开始界面 ============ -->
+  <div id="startScreen" class="screen">
+    <div class="card start-card">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="6" width="20" height="36" rx="5" fill="#0d1020" stroke="#8fa2ff" stroke-width="2"/>
+            <rect x="20" y="9" width="8" height="2.6" rx="1.3" fill="#8fa2ff"/><path d="M27 21.5a5.5 5.5 0 1 1-6.2-6.6 4.4 4.4 0 0 0 6.2 6.6z" fill="#ffcf6e"/>
+            <circle cx="29.5" cy="28.5" r="1.2" fill="#fff" opacity=".7"/><circle cx="19" cy="31" r=".9" fill="#fff" opacity=".5"/></svg>
+        </div>
+        <div class="brand-t"><h1>暗度陈仓</h1><p>组会偷玩手机模拟器</p></div>
+      </div>
+      <p class="story">周五下午两点半，组会照常开始。导师坐在长桌尽头，师兄的 PPT 刚翻到第一页。趁着还没轮到你汇报，正好偷偷打开高德地图把旅游地方定下来，再看两篇红警攻略，顺手刷刷抖音和直播……</p>
+      <div class="rules">
+        <div class="rule"><i><svg class="ic"><use href="#i-phone"/></svg></i><div><b>低头摸鱼</b><span>用高德定旅游、看红警攻略，也能刷抖音和直播；随时抬头（<span class="kb-only">空格或</span>点会议室）降怀疑值</span></div></div>
+        <div class="rule"><i><svg class="ic"><use href="#i-sun"/></svg></i><div><b>亮度就是破绽</b><span>亮度越高脸被照得越亮。关灯放视频时屏幕光特别显眼，白底页面也更亮</span></div></div>
+        <div class="rule"><i><svg class="ic"><use href="#i-eye"/></svg></i><div><b>盯紧老板</b><span>他转头看你之前会有动作和咳嗽声，手机灵动岛也会报警</span></div></div>
+        <div class="rule"><i><svg class="ic"><use href="#i-doc"/></svg></i><div><b>老板键 <kbd>B</kbd></b><span>老板起身巡视会走到你身后，一键切到论文，或者直接收起手机</span></div></div>
+        <div class="rule"><i><svg class="ic"><use href="#i-bell-off"/></svg></i><div><b>记得静音 <kbd>M</kbd></b><span>没静音时视频、导航、直播都会外放，全场都听得见</span></div></div>
+        <div class="rule"><i><svg class="ic"><use href="#i-note"/></svg></i><div><b>抬头记重点</b><span>PPT 出现「重点」时抬头看一秒会记进笔记。怀疑值满了会被点名，答错算一次警告，三次就结束</span></div></div>
+      </div>
+      <div class="diff" id="diffBtns">
+        <button data-d="y1"><b>研一新生</b><small>150 秒 · 老板对新人宽容</small></button>
+        <button data-d="master" class="on"><b>研二硕士</b><small>180 秒 · 标准组会</small></button>
+        <button data-d="phd"><b>博士生</b><small>210 秒 · 老板重点关照</small></button>
+      </div>
+      <button id="btnStart" class="big">开始组会</button>
+      <div class="foot">
+        <div class="keys"><span><kbd>空格</kbd>抬头 / 低头</span><span><kbd>B</kbd>老板键</span><span><kbd>M</kbd>静音</span><span><kbd>Q</kbd><kbd>E</kbd>亮度</span><span><kbd>Esc</kbd>暂停</span></div>
+        <label class="switch"><input type="checkbox" id="optSound" checked><i></i>游戏音效</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 结算 ============ -->
+  <div id="endScreen" class="screen hidden">
+    <div class="card end-card">
+      <div class="end-badge"><span id="endEmoji">🏆</span></div>
+      <div id="endTitle"></div>
+      <div id="endSub"></div>
+      <div id="endStats"></div>
+      <div id="endAch"></div>
+      <div class="end-btns"><button id="btnAgain" class="big">再开一次组会</button><button id="btnMenu" class="ghost">换个难度</button></div>
+    </div>
+  </div>
+
+  <!-- ============ 暂停 ============ -->
+  <div id="pauseScreen" class="screen hidden">
+    <div class="card pause-card">
+      <div class="pause-ic"><svg class="ic"><use href="#i-pause"/></svg></div>
+      <b>暂停中</b>
+      <p>现实里的组会可没法暂停。</p>
+      <button id="btnResume" class="big">继续组会</button>
+      <button id="btnQuit" class="ghost">提前溜了（结束本局）</button>
+    </div>
+  </div>
+
+  <!-- ============ 手机横屏提示 ============ -->
+  <div id="rotate">
+    <div class="rot-card">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="22" y="8" width="20" height="36" rx="4" fill="none" stroke="#ffcf6e" stroke-width="2.4"/>
+        <path d="M14 46a20 20 0 0 0 28 8" fill="none" stroke="#8fa2ff" stroke-width="2.4" stroke-linecap="round"/><path d="M40 50l3 4.5-5 1.5" fill="none" stroke="#8fa2ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>请把手机竖过来</b><span>竖屏才能同时看到老板和手机</span>
+    </div>
+  </div>
+</div>
+
+<script src="js/core.js?v=4"></script>
+<script src="js/scene.js?v=4"></script>
+<script src="js/meeting.js?v=4"></script>
+<script src="js/phone.js?v=4"></script>
+<script src="js/apps/map.js?v=4"></script>
+<script src="js/apps/rts.js?v=4"></script>
+<script src="js/apps/douyin.js?v=4"></script>
+<script src="js/apps/xhs.js?v=4"></script>
+<script src="js/apps/live.js?v=4"></script>
+<script src="js/apps/paper.js?v=4"></script>
+<script src="js/main.js?v=4"></script>
+</body>
+</html>
